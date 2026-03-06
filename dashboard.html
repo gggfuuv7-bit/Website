@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-gray-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - LUXE FASHION</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary-color)',
+                        secondary: 'var(--secondary-color)',
+                        accent: 'var(--accent-color)',
+                        background: 'var(--bg-color)',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-enter text-black font-sans">
+
+    <!-- Header -->
+    <header class="py-4 bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tighter">
+                <i class="fa-solid fa-gem text-[--primary-color]"></i>
+                <span>LUXE FASHION</span>
+                <span class="hidden md:inline text-xs text-gray-400 font-normal ml-2 tracking-widest uppercase">Member Hub</span>
+            </a>
+            
+            <div class="flex gap-6 items-center flex-1 justify-end">
+                <a href="shop.html" class="text-sm font-semibold hover:text-[--primary-color] transition hidden sm:block">Shop Collection</a>
+                <a href="#" class="cart-toggle relative hover:text-[--primary-color] transition">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span class="cart-badge absolute -top-2 -right-2 bg-[--primary-color] text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center shadow-sm">0</span>
+                </a>
+                <button id="logout-btn" class="text-sm font-bold text-red-500 border border-red-500 px-4 py-1.5 rounded-full hover:bg-red-500 hover:text-white transition group items-center gap-2 flex">
+                    Logout <i class="fa-solid fa-right-from-bracket text-xs group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer px-6 py-6 font-sans">
+        <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <h2 class="text-2xl font-bold tracking-tight">Your Bag</h2>
+            <button id="close-cart" class="text-gray-400 hover:text-black transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto pr-2 space-y-4"></div>
+        <div class="mt-6 border-t pt-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-500">Subtotal</span>
+                <span id="cart-subtotal" class="text-xl font-bold">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn-primary w-full block text-center py-4 rounded-md font-semibold text-lg tracking-wide">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Dashboard Main -->
+    <main class="container mx-auto px-6 lg:px-12 py-12 gap-8 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full lg:w-1/4">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 sticky top-24">
+                <div class="text-center mb-8 border-b pb-8">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-[--primary-color] to-pink-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-black shadow-lg mb-4" id="user-initial">U</div>
+                    <h2 class="text-xl font-bold" id="user-name">User Name</h2>
+                    <p class="text-sm text-gray-500 mt-1" id="user-tier"><i class="fa-solid fa-star text-amber-400"></i> Luxe Member</p>
+                </div>
+
+                <nav class="space-y-2 font-medium text-gray-600">
+                    <a href="#orders" class="block py-2.5 px-4 rounded-lg bg-gray-50 text-black shadow-sm font-bold border-l-4 border-black transition"><i class="fa-solid fa-box w-6 text-gray-400"></i> Order History</a>
+                    <a href="#profile" class="block py-3 px-4 rounded-lg hover:bg-gray-50 hover:text-black hover:border-l-4 hover:border-gray-300 border-l-4 border-transparent transition"><i class="fa-regular fa-user w-6 text-gray-400"></i> Profile Details</a>
+                    <a href="#wishlist" class="block py-3 px-4 rounded-lg hover:bg-gray-50 hover:text-black hover:border-l-4 hover:border-gray-300 border-l-4 border-transparent transition"><i class="fa-regular fa-heart w-6 text-gray-400"></i> Wishlist <span class="bg-[--primary-color] text-white text-[10px] px-2 py-0.5 rounded-full float-right">12</span></a>
+                    <a href="#settings" class="block py-3 px-4 rounded-lg hover:bg-gray-50 hover:text-black hover:border-l-4 hover:border-gray-300 border-l-4 border-transparent transition"><i class="fa-solid fa-gear w-6 text-gray-400"></i> Account Settings</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="flex-1 space-y-8">
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 transition-transform">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-2">Total Orders</p>
+                    <div class="flex items-end gap-3">
+                        <span class="text-4xl font-black text-[#111]" id="stat-orders">0</span>
+                        <i class="fa-solid fa-boxes-stacked text-3xl text-gray-200 ml-auto mr-2"></i>
+                    </div>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 transition-transform">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-2">Reward Points</p>
+                    <div class="flex items-end gap-3">
+                        <span class="text-4xl font-black text-[--primary-color]">450</span>
+                        <i class="fa-brands fa-sketch text-3xl text-pink-100 ml-auto mr-2"></i>
+                    </div>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:-translate-y-1 transition-transform">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-2">Member Since</p>
+                    <div class="flex items-end gap-3">
+                        <span class="text-3xl font-bold text-gray-700 mt-2">Oct 2024</span>
+                        <i class="fa-regular fa-calendar-check text-3xl text-gray-200 ml-auto mr-2"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden" id="orders">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Recent Orders</h2>
+                    <button class="text-[--primary-color] text-sm font-semibold hover:underline">Download Invoices <i class="fa-solid fa-download ml-1 text-xs"></i></button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wider">
+                                <th class="p-4 font-bold">Order ID</th>
+                                <th class="p-4 font-bold">Date</th>
+                                <th class="p-4 font-bold">Items</th>
+                                <th class="p-4 font-bold">Status</th>
+                                <th class="p-4 font-bold text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm font-medium" id="orders-tbody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="no-orders" class="p-16 text-center hidden">
+                    <i class="fa-solid fa-box-open text-6xl text-gray-200 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">No orders found</h3>
+                    <p class="text-gray-500 mb-6">You haven't placed any orders yet.</p>
+                    <a href="shop.html" class="btn-primary px-8 py-3 rounded-md font-bold text-sm tracking-wide">Start Shopping</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+        <!-- Global Footer -->
+    <footer class="bg-[--secondary-color] text-white pt-24 pb-12 mt-24">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Branding -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tighter mb-6">
+                        <i class="fa-solid fa-gem text-[--primary-color]"></i>
+                        <span>LUXE FASHION</span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Redefining modern luxury through sustainable practices and timeless craftsmanship. Join our journey into the future of fashion.</p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[--primary-color] hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[--primary-color] hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://tiktok.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[--primary-color] hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="font-bold mb-6 text-lg">Shop Collections</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="shop.html?category=new" class="hover:text-[--primary-color] transition">Women's New Arrivals</a></li>
+                        <li><a href="shop.html?category=men" class="hover:text-[--primary-color] transition">Men's Essentials</a></li>
+                        <li><a href="shop.html?category=accessories" class="hover:text-[--primary-color] transition">Luxury Accessories</a></li>
+                        <li><a href="shop.html?category=collections" class="hover:text-[--primary-color] transition">Runway Collection</a></li>
+                        <li><a href="shop.html?sale=true" class="hover:text-[--primary-color] transition">Limited Edition Drops</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="font-bold mb-6 text-lg">Customer Care</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="contact.html" class="hover:text-[--primary-color] transition">Contact Us</a></li>
+                        <li><a href="faq.html" class="hover:text-[--primary-color] transition">FAQ</a></li>
+                        <li><a href="returns.html" class="hover:text-[--primary-color] transition">Returns &amp; Exchanges</a></li>
+                        <li><a href="about.html" class="hover:text-[--primary-color] transition">About Us</a></li>
+                        <li><a href="dashboard.html" class="hover:text-[--primary-color] transition">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold mb-6 text-lg">The Destination for Modern Luxury</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for early access to new collections and exclusive events.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!')" class="flex flex-col gap-3">
+                        <input type="email" placeholder="Email Address" required class="bg-white/10 border border-white/20 rounded-md px-4 py-3 text-sm focus:outline-none focus:border-[--primary-color] text-white">
+                        <button type="submit" class="btn-primary rounded-md px-4 py-3 font-bold uppercase text-sm tracking-wide">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-[10px] text-gray-600 border-t border-white/10 pt-8 mt-8 mb-8 text-justify leading-relaxed">
+                <h1 class="font-bold text-gray-500 mb-2 text-xs">Premium Fashion Destination</h1>
+                Luxe Fashion is the leading premium fashion retailer, curating global top designers. We specialize in contemporary luxury, avant-garde pieces, structured blazers, high-performance tailoring, and artisanal leather accessories. Our platform offers an immersive shopping experience featuring the latest autumn/winter trends...
+            </div>
+
+            <!-- Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2024 LUXE Fashion Global Inc. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="index.html" class="hover:text-white transition">Homepage</a>
+                    <a href="privacy.html" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a>
+                </div>
+                <div class="flex gap-4 text-lg">
+                    <i class="fa-brands fa-cc-visa opacity-50"></i>
+                    <i class="fa-brands fa-cc-mastercard opacity-50"></i>
+                    <i class="fa-solid fa-money-bill-wave opacity-50" title="Cash on Delivery"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Protect Route via PHP API
+            fetch('api/auth.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'check_session' })
+            }).then(r => r.json()).then(result => {
+                if (!result.success) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                const userSession = result.user;
+
+                // Populate User
+                document.getElementById('user-name').innerText = userSession.name;
+                document.getElementById('user-initial').innerText = userSession.name.charAt(0).toUpperCase();
+
+                // Fetch Order History
+                const history = JSON.parse(localStorage.getItem('luxury_history')) || [];
+                document.getElementById('stat-orders').innerText = history.length;
+
+                const tbody = document.getElementById('orders-tbody');
+                const emptyState = document.getElementById('no-orders');
+
+                if (history.length === 0) {
+                    tbody.parentNode.classList.add('hidden');
+                    emptyState.classList.remove('hidden');
+                } else {
+                    tbody.innerHTML = history.reverse().map(order => {
+                        const statusClass = order.status === 'Processing' ? 'text-amber-500 bg-amber-50' : 
+                                            order.status === 'Delivered' ? 'text-green-500 bg-green-50' : 
+                                            'text-gray-500 bg-gray-50';
+                                            
+                        const firstItemImg = order.items[0]?.image1 || 'https://via.placeholder.com/50';
+
+                        return `
+                            <tr class="border-b last:border-0 hover:bg-gray-50 transition cursor-pointer group">
+                                <td class="p-4">
+                                    <span class="font-mono font-bold tracking-widest bg-gray-100 px-2 py-1 rounded text-xs text-[#111]">${order.id}</span>
+                                </td>
+                                <td class="p-4 text-gray-500">${order.date}</td>
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-md overflow-hidden bg-gray-200 relative">
+                                            <img src="${firstItemImg}" class="w-full h-full object-cover">
+                                            ${order.items.length > 1 ? `<div class="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] text-white font-bold">+${order.items.length - 1}</div>` : ''}
+                                        </div>
+                                        <span class="text-xs text-gray-500">${order.items.length} item(s)</span>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 text-xs font-bold rounded-full ${statusClass}">${order.status}</span>
+                                </td>
+                                <td class="p-4 text-right font-bold text-lg">
+                                    $${order.total.toFixed(2)}
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                // Logout Event
+                document.getElementById('logout-btn').addEventListener('click', async () => {
+                    const btn = document.getElementById('logout-btn');
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                    
+                    await fetch('api/auth.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'logout' })
+                    });
+                    
+                    window.location.href = 'index.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

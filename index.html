@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE FASHION - The New Standard</title>
+    <!-- Semantic SEO -->
+    <meta name="description" content="Discover premium fashion, elegant designs, and modern wardrobe essentials at LUXE FASHION. Order now with Cash on Delivery.">
+    <!-- Tailwind CSS (via CDN as permitted) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary-color)',
+                        secondary: 'var(--secondary-color)',
+                        accent: 'var(--accent-color)',
+                        background: 'var(--bg-color)',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-enter">
+
+    <!-- Global Header -->
+    <header id="main-header" class="fixed w-full top-0 z-50 transition-all duration-300 py-4 bg-transparent text-white group">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tighter">
+                <i class="fa-solid fa-gem text-[--primary-color]"></i>
+                <span class="group-hover:text-black transition-colors">LUXE FASHION</span>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex gap-8 text-sm font-medium tracking-wide">
+                <a href="shop.html" class="hover:text-[--primary-color] transition">Shop</a>
+                <a href="shop.html?category=new" class="hover:text-[--primary-color] transition">New Arrivals</a>
+                <a href="shop.html?category=collections" class="hover:text-[--primary-color] transition">Collections</a>
+                <a href="shop.html?category=sale" class="text-[--primary-color] hover:text-[#e0004b] transition">Sale</a>
+            </nav>
+
+            <!-- Search, User, Cart -->
+            <div class="flex items-center gap-6 relative">
+                <!-- Search Bar -->
+                <div class="hidden lg:flex relative items-center">
+                    <div class="relative">
+                        <i class="fa-solid fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-gray-500"></i>
+                        <input type="text" id="desk-search" placeholder="Search collection..." class="pl-10 pr-4 py-2 rounded-full bg-white/20 group-hover:bg-gray-100 border border-transparent focus:bg-white focus:border-[--primary-color] focus:outline-none text-sm transition-all w-64 text-black placeholder-white group-hover:placeholder-gray-500">
+                    </div>
+                    <!-- Search Dropdown -->
+                    <div id="search-dropdown" class="search-dropdown text-black mt-2">
+                        <div id="search-results" class="flex flex-col"></div>
+                    </div>
+                </div>
+
+                <a href="login.html" class="hover:text-[--primary-color] transition" title="Account">
+                    <i class="fa-regular fa-user text-xl"></i>
+                </a>
+                
+                <a href="#" class="cart-toggle relative hover:text-[--primary-color] transition" title="Bag">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span class="cart-badge absolute -top-2 -right-2 bg-[--primary-color] text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center shadow-sm">0</span>
+                </a>
+                
+                <button class="md:hidden hover:text-[--primary-color] transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer & Overlay -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer px-6 py-6 font-sans">
+        <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <h2 class="text-2xl font-bold tracking-tight">Your Bag</h2>
+            <button id="close-cart" class="text-gray-400 hover:text-black transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items List -->
+        <div id="cart-items" class="flex-1 overflow-y-auto pr-2 space-y-4">
+            <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="mt-6 border-t pt-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-500">Subtotal</span>
+                <span id="cart-subtotal" class="text-xl font-bold">$0.00</span>
+            </div>
+            <p class="text-xs text-gray-400 mb-4">Delivery & taxes calculated at checkout.</p>
+            <a href="checkout.html" class="btn-primary w-full block text-center py-4 rounded-md font-semibold text-lg tracking-wide">
+                Proceed to Checkout <i class="fa-solid fa-arrow-right ml-2 relative top-[1px]"></i>
+            </a>
+            <a href="cart.html" class="w-full block text-center mt-3 text-sm text-gray-500 underline hover:text-black relative z-50">View Full Cart</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-black">
+            <!-- Background Image -->
+            <img src="assets/hero-1.jpg" alt="Fashion Hero" class="absolute w-full h-full object-cover opacity-60 animate-[transform_20s_ease-out_infinite] scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            
+            <div class="relative z-10 text-center text-white px-4 reveal active">
+                <p class="text-[--primary-color] font-semibold tracking-[0.2em] mb-4 text-sm uppercase">Winter 2024 Premiere</p>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tighter leading-none">THE NEW<br>STANDARD.</h1>
+                <p class="text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto opacity-90">Discover the artisanal craftsmanship and avant-garde aesthetics of our latest collection. Limited pieces now available.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="shop.html" class="btn-primary px-10 py-4 rounded-full font-bold text-lg tracking-wide uppercase group inline-flex items-center justify-center">
+                        Shop Collection <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-24 bg-[--bg-color] container mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl font-bold tracking-tight mb-2">Curated Shop</h2>
+                    <p class="text-gray-500">Explore our most sought-after categories</p>
+                </div>
+                <a href="shop.html" class="text-[--primary-color] font-semibold hover:text-[#e0004b] transition flex items-center gap-1">View All <i class="fa-solid fa-arrow-right text-sm"></i></a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Cat 1 -->
+                <a href="shop.html?category=women" class="group relative h-[500px] rounded-2xl overflow-hidden shadow-lg">
+                    <img src="assets/women-cat.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Women">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-3xl text-white font-bold mb-1">Essential Women</h3>
+                        <p class="text-white/80 mb-4 group-hover:mb-6 transition-all">Elevated basics for every day</p>
+                        <span class="bg-white text-black px-6 py-2 rounded-full w-max text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Shop Now</span>
+                    </div>
+                </a>
+                <!-- Cat 2 -->
+                <a href="shop.html?category=men" class="group relative h-[500px] rounded-2xl overflow-hidden shadow-lg">
+                    <img src="assets/men-cat.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Men">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-3xl text-white font-bold mb-1">The Modern Man</h3>
+                        <p class="text-white/80 mb-4 group-hover:mb-6 transition-all">Tailored to perfection</p>
+                        <span class="bg-white text-black px-6 py-2 rounded-full w-max text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Shop Now</span>
+                    </div>
+                </a>
+                <!-- Cat 3 -->
+                <a href="shop.html?category=accessories" class="group relative h-[500px] rounded-2xl overflow-hidden shadow-lg">
+                    <img src="assets/acc-cat.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Accessories">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-3xl text-white font-bold mb-1">Statement Accents</h3>
+                        <p class="text-white/80 mb-4 group-hover:mb-6 transition-all">The finishing touch</p>
+                        <span class="bg-white text-black px-6 py-2 rounded-full w-max text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Shop Now</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Flash Sale Banner -->
+        <section class="w-full bg-[--primary-color] text-white py-12 reveal">
+            <div class="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-8">
+                <div>
+                    <h2 class="text-4xl font-black italic mb-2 tracking-tighter">FLASH SALE EVENT</h2>
+                    <p class="text-lg opacity-90">Extra 40% OFF all seasonal items. Ends in:</p>
+                </div>
+                
+                <div class="flex gap-4 items-center">
+                    <div class="bg-white text-[--primary-color] w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold shadow-lg">
+                        <span id="flash-hours" class="text-2xl leading-none">02</span>
+                        <span class="text-[10px] uppercase">Hours</span>
+                    </div>
+                    <span class="text-2xl font-bold">:</span>
+                    <div class="bg-white text-[--primary-color] w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold shadow-lg">
+                        <span id="flash-mins" class="text-2xl leading-none">45</span>
+                        <span class="text-[10px] uppercase">Mins</span>
+                    </div>
+                    <span class="text-2xl font-bold">:</span>
+                    <div class="bg-white text-[--primary-color] w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold shadow-lg">
+                        <span id="flash-secs" class="text-2xl leading-none">18</span>
+                        <span class="text-[10px] uppercase">Secs</span>
+                    </div>
+                </div>
+
+                <a href="shop.html?sale=true" class="bg-black text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-black transition-colors">Claim Offer</a>
+            </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section class="py-24 bg-white container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl font-bold tracking-tight mb-2">New Arrivals</h2>
+                </div>
+                <!-- Mini filter inside Home -->
+                <div class="flex gap-6 text-sm font-semibold text-gray-400 mt-4 md:mt-0 border-b border-gray-200">
+                    <button class="text-[--primary-color] border-b-2 border-[--primary-color] pb-2">All</button>
+                    <button class="hover:text-black pb-2 transition">Dresses</button>
+                    <button class="hover:text-black pb-2 transition">Outerwear</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+                <!-- Product 1 -->
+                <div class="product-card group cursor-pointer" onclick="window.location.href='product.html?id=p1'">
+                    <div class="relative bg-[#f5f5f5] rounded-2xl overflow-hidden aspect-[4/5] mb-4">
+                        <span class="absolute top-4 left-4 bg-[--primary-color] text-white text-[10px] font-bold px-3 py-1 rounded-full z-20 shadow">NEW</span>
+                        <button onclick="event.stopPropagation(); addToCart('p1', 1)" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur w-10 h-10 rounded-full flex items-center justify-center text-black hover:bg-[--primary-color] hover:text-white transition-colors z-20 shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        </button>
+                        <img src="assets/gown-1.jpg" class="w-full h-full object-cover img-primary" alt="Silk Minimalist Gown">
+                        <img src="assets/gown-1.jpg" class="w-full h-full object-cover img-secondary" alt="Silk Minimalist Gown">
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Dresses</p>
+                        <h3 class="font-bold text-lg mb-1 group-hover:text-[--primary-color] transition-colors">Silk Minimalist Gown</h3>
+                        <div class="flex gap-2 items-center">
+                            <span class="font-bold">$299.00</span>
+                            <span class="text-gray-400 line-through text-sm">$450.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group cursor-pointer" onclick="window.location.href='product.html?id=p5'">
+                    <div class="relative bg-[#f5f5f5] rounded-2xl overflow-hidden aspect-[4/5] mb-4">
+                        <button onclick="event.stopPropagation(); addToCart('p5', 1)" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur w-10 h-10 rounded-full flex items-center justify-center text-black hover:bg-[--primary-color] hover:text-white transition-colors z-20 shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        </button>
+                        <img src="assets/cashmere-1.jpg" class="w-full h-full object-cover img-primary" alt="Oversized Cashmere">
+                        <img src="assets/cashmere-1.jpg" class="w-full h-full object-cover img-secondary" alt="Oversized Cashmere 2">
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Knitwear</p>
+                        <h3 class="font-bold text-lg mb-1 group-hover:text-[--primary-color] transition-colors">Oversized Cashmere</h3>
+                        <p class="font-bold">$410.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group cursor-pointer" onclick="window.location.href='product.html?id=p4'">
+                    <div class="relative bg-[#f5f5f5] rounded-2xl overflow-hidden aspect-[4/5] mb-4">
+                        <button onclick="event.stopPropagation(); addToCart('p4', 1)" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur w-10 h-10 rounded-full flex items-center justify-center text-black hover:bg-[--primary-color] hover:text-white transition-colors z-20 shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        </button>
+                        <img src="assets/handbag-1.jpg" class="w-full h-full object-cover img-primary" alt="Sculptural Handbag">
+                        <img src="assets/handbag-1.jpg" class="w-full h-full object-cover img-secondary" alt="Sculptural Handbag 2">
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Accessories</p>
+                        <h3 class="font-bold text-lg mb-1 group-hover:text-[--primary-color] transition-colors">Sculptural Handbag</h3>
+                        <p class="font-bold">$320.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group cursor-pointer" onclick="window.location.href='product.html?id=p6'">
+                    <div class="relative bg-[#f5f5f5] rounded-2xl overflow-hidden aspect-[4/5] mb-4">
+                        <button onclick="event.stopPropagation(); addToCart('p6', 1)" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur w-10 h-10 rounded-full flex items-center justify-center text-black hover:bg-[--primary-color] hover:text-white transition-colors z-20 shadow-sm translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        </button>
+                        <img src="assets/blazer-1.jpg" class="w-full h-full object-cover img-primary" alt="Structured Blazer">
+                        <img src="assets/blazer-1.jpg" class="w-full h-full object-cover img-secondary" alt="Structured Blazer 2">
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Outerwear</p>
+                        <h3 class="font-bold text-lg mb-1 group-hover:text-[--primary-color] transition-colors">Structured Blazer</h3>
+                        <p class="font-bold">$280.00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center reveal">
+                <a href="shop.html" class="inline-block border-2 border-black px-10 py-3 rounded-full font-bold hover:bg-black hover:text-white transition-colors uppercase tracking-wide">View All Products</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+        <!-- Global Footer -->
+    <footer class="bg-[--secondary-color] text-white pt-24 pb-12 mt-24">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Branding -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tighter mb-6">
+                        <i class="fa-solid fa-gem text-[--primary-color]"></i>
+                        <span>LUXE FASHION</span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Redefining modern luxury through sustainable practices and timeless craftsmanship. Join our journey into the future of fashion.</p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[--primary-color] hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[--primary-color] hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://tiktok.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[--primary-color] hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="font-bold mb-6 text-lg">Shop Collections</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="shop.html?category=new" class="hover:text-[--primary-color] transition">Women's New Arrivals</a></li>
+                        <li><a href="shop.html?category=men" class="hover:text-[--primary-color] transition">Men's Essentials</a></li>
+                        <li><a href="shop.html?category=accessories" class="hover:text-[--primary-color] transition">Luxury Accessories</a></li>
+                        <li><a href="shop.html?category=collections" class="hover:text-[--primary-color] transition">Runway Collection</a></li>
+                        <li><a href="shop.html?sale=true" class="hover:text-[--primary-color] transition">Limited Edition Drops</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="font-bold mb-6 text-lg">Customer Care</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="contact.html" class="hover:text-[--primary-color] transition">Contact Us</a></li>
+                        <li><a href="faq.html" class="hover:text-[--primary-color] transition">FAQ</a></li>
+                        <li><a href="returns.html" class="hover:text-[--primary-color] transition">Returns &amp; Exchanges</a></li>
+                        <li><a href="about.html" class="hover:text-[--primary-color] transition">About Us</a></li>
+                        <li><a href="dashboard.html" class="hover:text-[--primary-color] transition">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold mb-6 text-lg">The Destination for Modern Luxury</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for early access to new collections and exclusive events.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!')" class="flex flex-col gap-3">
+                        <input type="email" placeholder="Email Address" required class="bg-white/10 border border-white/20 rounded-md px-4 py-3 text-sm focus:outline-none focus:border-[--primary-color] text-white">
+                        <button type="submit" class="btn-primary rounded-md px-4 py-3 font-bold uppercase text-sm tracking-wide">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-[10px] text-gray-600 border-t border-white/10 pt-8 mt-8 mb-8 text-justify leading-relaxed">
+                <h1 class="font-bold text-gray-500 mb-2 text-xs">Premium Fashion Destination</h1>
+                Luxe Fashion is the leading premium fashion retailer, curating global top designers. We specialize in contemporary luxury, avant-garde pieces, structured blazers, high-performance tailoring, and artisanal leather accessories. Our platform offers an immersive shopping experience featuring the latest autumn/winter trends...
+            </div>
+
+            <!-- Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2024 LUXE Fashion Global Inc. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="index.html" class="hover:text-white transition">Homepage</a>
+                    <a href="privacy.html" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a>
+                </div>
+                <div class="flex gap-4 text-lg">
+                    <i class="fa-brands fa-cc-visa opacity-50"></i>
+                    <i class="fa-brands fa-cc-mastercard opacity-50"></i>
+                    <i class="fa-solid fa-money-bill-wave opacity-50" title="Cash on Delivery"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script connection -->
+    <script src="script.js"></script>
+</body>
+</html>
